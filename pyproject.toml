@@ -1,0 +1,7 @@
+[project]
+name = "bot-comercial"
+version = "0.1.0"
+description = "Bot comercial pro Telegram"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
