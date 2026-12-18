@@ -15,6 +15,7 @@ TOKEN = getenv("BOT_TOKEN")
 # All handlers should be attached to the Router (or Dispatcher)
 
 dp = Dispatcher()
+logger = logging.getLogger(__name__)
 
 
 @dp.message(Command("help"))
@@ -34,6 +35,8 @@ async def command_help_handler(message: Message) -> None:
     )
 
     await message.answer(texto, parse_mode=ParseMode.MARKDOWN_V2)
+    logger.info(message.from_user.id)
+    logger.info(message.from_user.full_name)
 
 
 @dp.message(CommandStart())
@@ -47,6 +50,10 @@ async def command_start_handler(message: Message) -> None:
     # method automatically or call API method directly via
     # Bot instance: `bot.send_message(chat_id=message.chat.id, ...)`
     await message.answer(f"Hello, {html.bold(message.from_user.full_name)}!")
+    await message.answer(f"Olá, {html.bold(message.from_user.full_name)}!")
+    await message.answer("/help para mais informações")
+    logger.info(message.from_user.id)
+    logger.info(message.from_user.full_name)
 
 
 @dp.message()
