@@ -6,7 +6,7 @@ from os import getenv
 from aiogram import Bot, Dispatcher, html
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.filters import CommandStart
+from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
 # Bot token can be obtained via https://t.me/BotFather
@@ -15,6 +15,25 @@ TOKEN = getenv("BOT_TOKEN")
 # All handlers should be attached to the Router (or Dispatcher)
 
 dp = Dispatcher()
+
+
+@dp.message(Command("help"))
+async def command_help_handler(message: Message) -> None:
+    texto = (
+        r"🤖 *Bot de Teste* \(versão `v0\.1`\)"
+        "\n\n"
+        r"Desenvolvemos seu bot sob medida e cuidamos da hospedagem no servidor, com suporte completo para implantação e atualizações\."
+        "\n\n"
+        r"Entre em contato para contratar:"
+        "\n\n"
+        r"👤 *Wesley* — _Desenvolvedor_"
+        "\n"
+        r"📞 Contato:"
+        "\n"
+        r"`12988752115`"
+    )
+
+    await message.answer(texto, parse_mode=ParseMode.MARKDOWN_V2)
 
 
 @dp.message(CommandStart())
@@ -39,7 +58,9 @@ async def echo_handler(message: Message) -> None:
     """
     try:
         # Send a copy of the received message
-        await message.send_copy(chat_id=message.chat.id)
+        await message.answer(
+            "Esse bot é um template em desenvolvimento, digita /help para mais informações."
+        )
     except TypeError:
         # But not all the types is supported to be copied so need to handle it
         await message.answer("Nice try!")
