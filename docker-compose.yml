@@ -1,0 +1,7 @@
+services:
+  bot:
+    build: .
+    image: bot:dev
+    container_name: bot_template
+    env_file:
+      - .env
