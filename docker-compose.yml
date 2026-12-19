@@ -3,5 +3,6 @@ services:
     build: .
     image: bot:dev
     container_name: bot_template
+    restart: unless-stopped
     env_file:
       - .env
