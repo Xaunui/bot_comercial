@@ -4,5 +4,6 @@ services:
     image: bot:dev
     container_name: bot_template
     restart: unless-stopped
+    mem_limit: 512m
     env_file:
       - .env
